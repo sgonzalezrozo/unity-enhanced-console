@@ -94,4 +94,6 @@ Yes. It's tested on Unity `6000.3`. The package declares `2022.3` as its minimum
 
 ### Does it work with AI coding agents?
 
-Not directly. Agents read Unity's Console through Unity MCP or batch-mode logs, so Enhanced Console doesn't change what they see. Plain `[Tag]` prefixes in messages make sections match, and they also make logs easier for agents to search.
+Agents read Unity's Console through Unity MCP or batch-mode logs, so Enhanced Console doesn't change what they see. Plain `[Tag]` prefixes in messages make sections match, and they also make logs easier for agents to search.
+
+The other way around, the console can ask a model about an exception: with the [AI Providers](https://github.com/sgonzalezrozo/unity-ai-providers) package installed, [Explain with AI](features.md#explain-with-ai) sends the selected exception, its stack trace and the code around its frames to Anthropic or OpenAI, and shows you afterwards exactly what was sent.

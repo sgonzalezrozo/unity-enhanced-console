@@ -6,6 +6,7 @@
 - [Find](#find)
 - [Read](#read)
 - [Act](#act)
+- [Explain with AI](#explain-with-ai)
 - [Performance](#performance)
 
 ---
@@ -52,6 +53,20 @@
 - **Error Pause** pauses Play Mode when an error, exception or failed assert is logged.
 - **Clear** this window and Unity's Console together. Compiler errors stay until their code compiles, like in Unity's Console. Optionally clear on Play, on Build and on Recompile.
 - **Recompile** all scripts from the toolbar, optionally after an asset refresh.
+
+## Explain with AI
+
+Optional. It appears when the [AI Providers](https://github.com/sgonzalezrozo/unity-ai-providers) package is installed; without it, the console doesn't change and has no dependency on it.
+
+- **Exceptions only:** select an exception logged in the Editor (Edit Mode or Play Mode) and press **Explain with AI** in the stack trace panel's header. Warnings, errors and compiler messages don't get the button. Nothing is ever sent on its own.
+- **The answer** streams into the panel in place of the stack trace: the probable cause, the responsible frame and a suggested fix. It's drawn as Markdown: bold titles, `code` in color, lists, and code blocks in a monospace font with their own **Copy** button. The `Assets/…cs:line` locations it names are links that open the code editor. **Copy** copies it, **Ask again** asks for a new one, and **Stack Trace** goes back.
+- **What is sent:** the message, the stack trace, the Unity version and, for at most 6 frames in `Assets/`, the 15 lines before and after the frame's line. Nothing from `Packages/`, `Library/` or a file that isn't in the stack trace is read.
+- **One click sends it:** the button sends the request right away. **What was sent** shows the exact text and the files it included.
+- **Never send** lists folders under `Assets/` whose code is never sent, such as `Assets/Secrets`. It's set in the **What was sent** window, kept per project on this machine, and used from the next request on (**Ask again** rebuilds what's sent).
+- **Paid once:** a finished answer is kept until Unity closes, so the same exception with the same code isn't sent again (the status line says "Saved answer: nothing was sent again"). **Clear saved answers** in Preferences > AI Providers forgets them, and that page also shows the tokens and bytes used per model. Editing the code around a frame changes what's sent, so it's asked again.
+- **Setup:** the provider (Anthropic or OpenAI), the model and the API key are set in **Preferences > AI Providers**, never in the project. Pick a smaller model there, such as Claude Haiku 5.5, to spend less per explanation. Without a key, the button says how to add one.
+
+Your code leaves the machine when you press **Send**: it goes over HTTPS to the provider you chose, under that provider's data policy. See AI Providers' [security notes](https://github.com/sgonzalezrozo/unity-ai-providers/blob/main/Documentation~/security.md).
 
 ## Performance
 

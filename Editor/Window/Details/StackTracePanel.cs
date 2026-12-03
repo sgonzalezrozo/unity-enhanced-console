@@ -35,16 +35,31 @@ namespace EnhancedConsole.Editor.Window.Details
             if (selectedIndex < 0 || selectedIndex >= logs.Count)
                 return;
 
-            string stackTrace = logs[selectedIndex].stackTrace;
-            if (string.IsNullOrEmpty(stackTrace))
+            LogEntry log = logs[selectedIndex];
+            if (string.IsNullOrEmpty(log.stackTrace))
                 return;
 
             float height = context.Preferences.DetailsHeight.Value;
             Rect panelRect = new(0, context.WindowHeight - height, context.WindowWidth, height);
             DrawSeparator(panelRect.y);
-            EditorGUI.LabelField(new Rect(LABEL_INDENT, panelRect.y, panelRect.width - LABEL_INDENT, LABEL_HEIGHT),
-                "Stacktrace:");
-            DrawStackTrace(panelRect, stackTrace);
+            IDetailsExtension extension = DetailsExtensions.Current;
+            bool showsExtension = DrawHeader(panelRect, log, extension);
+            Rect bodyRect = DrawBodyBackground(panelRect);
+            if (showsExtension)
+                extension.DrawBody(bodyRect, log, context);
+            else
+                DrawStackTrace(bodyRect, log.stackTrace);
+        }
+
+        // The extension's controls are drawn first, since a click on them can change what the panel shows.
+        private bool DrawHeader(Rect panelRect, LogEntry log, IDetailsExtension extension)
+        {
+            Rect headerRect = new(LABEL_INDENT, panelRect.y, panelRect.width - LABEL_INDENT, LABEL_HEIGHT);
+            float controlsWidth = extension?.DrawHeaderControls(headerRect, log, context) ?? 0f;
+            bool showsExtension = extension != null && extension.ShowsBody(log);
+            headerRect.width -= controlsWidth;
+            EditorGUI.LabelField(headerRect, showsExtension ? extension.BodyTitle : "Stacktrace:");
+            return showsExtension;
         }
 
         private void DrawSeparator(float panelTop)
@@ -54,12 +69,16 @@ namespace EnhancedConsole.Editor.Window.Details
             EditorGUI.DrawRect(new Rect(0, panelTop - 1, context.WindowWidth, 1), color);
         }
 
-        private void DrawStackTrace(Rect panelRect, string stackTrace)
+        private Rect DrawBodyBackground(Rect panelRect)
         {
             float top = panelRect.y + LABEL_HEIGHT + LABEL_GAP;
             Rect backgroundRect = new(panelRect.x, top, panelRect.width, panelRect.yMax - top);
             EditorGUI.DrawRect(backgroundRect, context.Colors.StackTracePanelBackground);
+            return backgroundRect;
+        }
 
+        private void DrawStackTrace(Rect backgroundRect, string stackTrace)
+        {
             UpdateLines(stackTrace);
             Rect viewRect = new(backgroundRect.x + PANEL_PADDING, backgroundRect.y + PANEL_PADDING,
                 backgroundRect.width - 2 * PANEL_PADDING, backgroundRect.height - 2 * PANEL_PADDING);

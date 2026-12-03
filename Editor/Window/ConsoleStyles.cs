@@ -127,7 +127,7 @@ namespace EnhancedConsole.Editor.Window
         }
 
         // The font Unity's own Console uses for its monospace option, with OS fonts as a fallback.
-        private static Font GetMonospaceFont()
+        internal static Font GetMonospaceFont()
         {
             if (monospaceFont != null)
                 return monospaceFont;

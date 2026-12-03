@@ -1,0 +1,27 @@
+{
+    "name": "EnhancedConsole.Editor.AI",
+    "rootNamespace": "EnhancedConsole.Editor.AI",
+    "references": [
+        "EnhancedConsole.Editor",
+        "AIProviders.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "ENHANCED_CONSOLE_AI"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.sgonzalezrozo.ai-providers",
+            "expression": "0.1.0",
+            "define": "ENHANCED_CONSOLE_AI"
+        }
+    ],
+    "noEngineReferences": false
+}

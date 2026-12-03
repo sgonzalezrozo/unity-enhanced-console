@@ -1,0 +1,33 @@
+{
+    "name": "EnhancedConsole.Editor.AI.Tests",
+    "rootNamespace": "EnhancedConsole.Editor.AI.Tests",
+    "references": [
+        "EnhancedConsole.Editor",
+        "EnhancedConsole.Editor.AI",
+        "AIProviders.Editor",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS",
+        "ENHANCED_CONSOLE_AI"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.sgonzalezrozo.ai-providers",
+            "expression": "0.1.0",
+            "define": "ENHANCED_CONSOLE_AI"
+        }
+    ],
+    "noEngineReferences": false
+}

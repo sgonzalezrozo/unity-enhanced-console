@@ -29,7 +29,7 @@ A Unity Editor console for faster log triage: hide logs by system, search messag
 https://github.com/sgonzalezrozo/unity-enhanced-console.git
 ```
 
-It has no dependencies. Requirements: [Getting Started](Documentation~/getting-started.md#requirements).
+It has no dependencies. [Explain with AI](Documentation~/features.md#explain-with-ai) is optional and needs the [AI Providers](https://github.com/sgonzalezrozo/unity-ai-providers) package. Requirements: [Getting Started](Documentation~/getting-started.md#requirements).
 
 ---
 
@@ -40,6 +40,7 @@ It has no dependencies. Requirements: [Getting Started](Documentation~/getting-s
 * **[Search everywhere](Documentation~/features.md#find)**: plain text in messages and stack traces, with the match highlighted, plus log level toggles and Collapse.
 * **[A time on each log](Documentation~/features.md#read)**: time since startup, wall-clock time or frame number.
 * **[Act on logs fast](Documentation~/features.md#act)**: open the source from any stack trace line, select a log's context object, copy a range with or without stack traces, and delete logs you're done with.
+* **[Explain with AI](Documentation~/features.md#explain-with-ai)** (optional): ask Anthropic or OpenAI why an exception happened, with the code around its frames, in one click.
 * **[Stays fast with 10,000 logs](Documentation~/features.md#performance)**: new logs are filtered as they arrive, and only visible rows are drawn.
 
 | Everything, all at once | With the `Networking` section hidden |
@@ -48,6 +49,15 @@ It has no dependencies. Requirements: [Getting Started](Documentation~/getting-s
 | `[Networking] Packet 1043 received` | |
 | `[Shop] Purchase failed: not enough coins` | `[Shop] Purchase failed: not enough coins` |
 | `[Networking] Packet 1044 received` | |
+
+### Explain with AI: direct integration with Anthropic and OpenAI
+
+The console calls the Anthropic (Claude) or OpenAI API directly from the Editor, with your own API key, saved only on your machine. No server in between, and nothing in the project or in Git. The integration includes:
+
+* **A system prompt**: fixed instructions sent before every exception, so each answer has the same shape: the likely cause, the frame responsible and a suggested fix, in Markdown with the code in a C# block.
+* **Your own code as context**: the stack trace already names the files and lines that matter, so there's no search. The console reads the frames in `Assets/` and sends 15 lines around each one, so the answer is about your code, not a generic one. Folders you exclude are never sent, and **What was sent** shows the exact request.
+
+Pick the model (Opus, Sonnet or Haiku; GPT-5, mini or nano) and see what you've used in **Preferences > AI Providers**.
 
 ---
 
