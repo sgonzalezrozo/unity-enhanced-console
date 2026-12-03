@@ -4,6 +4,8 @@ All notable changes to this package are documented in this file.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-02
+
 ### Added
 
 - **Explain with AI** (optional): for an exception logged in the Editor, the stack trace panel's header has a button that asks Anthropic or OpenAI for the probable cause, the responsible frame and a fix, streamed into the panel and drawn as Markdown (code blocks with their own Copy button). It sends the message, the stack trace, the Unity version and 15 lines around each frame in `Assets/` (at most 6), shows the exact payload it sent, can exclude folders, and keeps finished answers until Unity closes. It's compiled only when the [AI Providers](https://github.com/sgonzalezrozo/unity-ai-providers) package (0.1.0 or later) is installed; the console itself still has no dependencies.
